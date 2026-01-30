@@ -10,6 +10,7 @@ Descripción: Sistema para gestionar productos usando Python
 import modulos.menu as menu
 import modulos.validaciones as validaciones
 import modulos.gestion_datos as gestion
+import modulos.datos_basicos as datos
 
 
 #DATOS DE ENTRADA
@@ -301,7 +302,7 @@ Que rico verte!!, ♥{usuario['nombre']} {usuario['apellido']}♥! =
         if usuario["usuario"].lower() == "doctor":
             menu.menu_doctor(usuarios, pacientes, citas, rut)
         elif usuario["usuario"].lower() == "paciente":
-            menu.menu_paciente(usuarios, pacientes, citas,rut)
+            menu.menu_paciente(usuarios, citas, rut)
         else:
             menu.menu_administrador(usuarios, pacientes, citas)
     #REGISTRO SI NO SE ENCUENTRA EL RUT 
