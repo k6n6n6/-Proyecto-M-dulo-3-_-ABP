@@ -43,6 +43,34 @@ def registrar_nuevo_paciente(usuarios, pacientes):
     print(f"Paciente {datos['nombre']} {datos['apellido']} registrado exitosamente")
     return True
 
+#BUSCAR USUARIO
+def buscar_usuario(usuarios):
+    print("""
+====================
+= BUSCAR USUARIO =
+====================
+    """)
+
+    rut = input("Ingrese RUT del usuario: ").strip()
+
+    if rut in usuarios:
+        usuario = usuarios[rut]
+
+        print(f"""
+========================
+= USUARIO ENCONTRADO =
+========================
+
+              
+Nombre   : {usuario.get('nombre')}  
+Apellido : {usuario.get('apellido')}
+RUT      : {rut}
+Tipo     : {usuario.get('usuario')}
+Edad     : {usuario.get('edad', 'No registrada')}
+              """)
+    else:
+        print("Usuario no encontrado.")
+
 #PACIENTES ASIGNADOS POR DOCTOR
 def listar_pacientes_doctor(doctor, pacientes):
     print(f"""
